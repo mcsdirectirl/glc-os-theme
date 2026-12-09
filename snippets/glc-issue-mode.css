@@ -1,9 +1,10 @@
 /* ============================================================
    GLC-OS ISSUE MODE
    Cream paper skin for notes with  cssclasses: glc-issue
+   Works on the note container and on body.
    ============================================================ */
 
-body.glc-issue {
+.glc-issue {
   --background-primary: #efe7d6;
   --background-primary-alt: #e8dec9;
   --background-secondary: #e3d8c0;
@@ -23,56 +24,50 @@ body.glc-issue {
   --tag-color: #7d2609;
   --blockquote-border-color: #a3330f;
   --table-header-background: #e8dec9;
+  background: #efe7d6;
+  border-radius: 0;
 }
 
-body.glc-issue .markdown-rendered,
-body.glc-issue .cm-content {
+.glc-issue .markdown-rendered,
+.glc-issue .cm-content {
   font-family: "Chakra Petch", "Sora", sans-serif;
-  color: var(--text-normal);
+  color: #14110d;
+  background: transparent;
 }
 
-body.glc-issue .markdown-rendered h1 {
+.glc-issue .markdown-rendered h1 {
   font-family: "Bricolage Grotesque", sans-serif;
   letter-spacing: -0.03em;
   border-bottom: 2px solid #14110d;
   padding-bottom: 0.2em;
 }
 
-body.glc-issue .markdown-rendered h2 {
-  border-bottom: 1px solid #c8bca2;
-  color: #a3330f;
-}
+.glc-issue .markdown-rendered h2 { border-bottom: 1px solid #c8bca2; color: #a3330f; }
+.glc-issue .markdown-rendered h3 { color: #55503f; }
+.glc-issue .markdown-rendered h4,
+.glc-issue .markdown-rendered h5,
+.glc-issue .markdown-rendered h6 { color: #a3330f; }
 
-body.glc-issue .markdown-rendered h4::before { content: none; }
-
-body.glc-issue .markdown-rendered blockquote {
+.glc-issue .markdown-rendered blockquote {
   background: rgba(163, 51, 15, 0.06);
   border-left: 3px solid #a3330f;
+  color: #2a251d;
 }
 
-body.glc-issue .markdown-rendered hr {
-  border-top: 1px solid #c8bca2;
-}
-
-body.glc-issue .markdown-rendered pre,
-body.glc-issue .term {
+.glc-issue .markdown-rendered pre,
+.glc-issue .term {
   background: #f6efe1;
   border-color: #c8bca2;
   border-left-color: #a3330f;
   color: #2a251d;
 }
 
-body.glc-issue .markdown-rendered table {
-  border-color: #c8bca2;
-}
+.glc-issue .markdown-rendered code { background: #e8dec9; color: #2a251d; }
+.glc-issue .markdown-rendered table { border-color: #c8bca2; }
+.glc-issue .markdown-rendered th { background: #e8dec9; color: #55503f; }
+.glc-issue .markdown-rendered hr { border-top: 1px solid #c8bca2; }
 
-body.glc-issue .markdown-rendered th {
-  background: #e8dec9;
-  color: #55503f;
-}
-
-/* small print tag */
-body.glc-issue .markdown-preview-view::after {
+.glc-issue .markdown-preview-view::after {
   content: "GLC-OS · ISSUE";
   display: block;
   margin-top: 3em;

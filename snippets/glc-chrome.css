@@ -1,26 +1,29 @@
 /* ============================================================
    GLC-OS CHROME
    Reading width, page classes, folder colours, status marks
+   Page classes work on the note container and on body.
    ============================================================ */
 
 /* reading measure */
-.markdown-preview-view.markdown-rendered,
 .markdown-rendered,
 .markdown-source-view .cm-content {
   --file-line-width: 44rem;
 }
 
 /* wide pages */
-body.glc-wide .markdown-rendered,
-body.glc-wide .cm-content { --file-line-width: 62rem; max-width: 62rem; }
+.glc-wide,
+body.glc-wide { --file-line-width: 62rem; }
+.glc-wide .markdown-rendered,
+.glc-wide .cm-content { max-width: 62rem; margin-inline: auto; }
 
 /* home page */
-body.glc-home .markdown-rendered,
-body.glc-home .cm-content { --file-line-width: 62rem; max-width: 62rem; }
+.glc-home,
+body.glc-home { --file-line-width: 62rem; }
+.glc-home .markdown-rendered,
+.glc-home .cm-content { max-width: 62rem; margin-inline: auto; }
+.glc-home .inline-title,
 body.glc-home .inline-title { display: none; }
-body.glc-home .markdown-preview-sizer { padding-bottom: 6em; }
-
-/* hide the note title line on canvas-free home */
+.glc-home .markdown-preview-sizer { padding-bottom: 6em; }
 .glc-home .view-header-title-container { opacity: 0.5; }
 
 /* ---------- folder colours ---------- */
@@ -56,7 +59,7 @@ body.glc-home .markdown-preview-sizer { padding-bottom: 6em; }
 /* ---------- active line ---------- */
 .cm-active.cm-line { background: rgba(199, 250, 90, 0.035); }
 
-/* ---------- reading progress feel ---------- */
+/* ---------- top signal line ---------- */
 .markdown-preview-view::before {
   content: "";
   position: fixed;
