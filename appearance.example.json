@@ -1,0 +1,15 @@
+{
+  "cssTheme": "GLC-OS Night Shift",
+  "accentColor": "#c7fa5a",
+  "baseFontSize": 21,
+  "theme": "obsidian",
+  "interfaceFontFamily": "Sora",
+  "textFontFamily": "Chakra Petch",
+  "monospaceFontFamily": "JetBrains Mono",
+  "enabledCssSnippets": [
+    "glc-components",
+    "glc-chrome",
+    "glc-crt",
+    "glc-issue-mode"
+  ]
+}
