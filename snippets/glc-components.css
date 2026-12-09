@@ -1,0 +1,267 @@
+/* ============================================================
+   GLC-OS COMPONENTS
+   Hero, stats, cards, terminal, quests, badges, callouts
+   ============================================================ */
+
+body {
+  --glc-signal: #c7fa5a;
+  --glc-volt: #89dc11;
+  --glc-ember: #ff5d33;
+  --glc-ember-deep: #a3330f;
+  --glc-paper: #efe7d6;
+  --glc-ink: #14110d;
+  --glc-font-display: "Bricolage Grotesque", "Sora", sans-serif;
+  --glc-font-head: "Chakra Petch", "Sora", sans-serif;
+  --glc-font-mono: "JetBrains Mono", monospace;
+  --glc-font-serif: "Instrument Serif", Georgia, serif;
+}
+
+/* ---------- hero ---------- */
+.glc-hero {
+  position: relative;
+  margin: 0.5em 0 2.2em;
+  padding: 2.6em 2.2em 2.2em;
+  border: 1px solid var(--background-modifier-border);
+  background:
+    linear-gradient(180deg, rgba(199, 250, 90, 0.06), transparent 60%),
+    var(--background-secondary);
+  overflow: hidden;
+}
+.glc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(199, 250, 90, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 250, 90, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 80% 0%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+.glc-hero > * { position: relative; }
+
+.glc-kicker {
+  margin: 0 0 0.9em;
+  font-family: var(--glc-font-mono);
+  font-size: 0.68em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.glc-kicker::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.glc-hero h1 {
+  margin: 0;
+  font-family: var(--glc-font-display);
+  font-size: 3.1em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  border: none;
+}
+.glc-hero h1 em {
+  font-family: var(--glc-font-serif);
+  font-weight: 400;
+  color: var(--text-accent);
+}
+
+.glc-lede {
+  max-width: 46ch;
+  margin: 1em 0 0;
+  font-size: 1.02em;
+  color: var(--text-muted);
+}
+
+/* ---------- stat row ---------- */
+.glc-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1px;
+  margin: 0 0 2.4em;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-modifier-border);
+}
+.glc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 1em 1.1em;
+  background: var(--background-primary);
+}
+.glc-stat-num {
+  font-family: var(--glc-font-display);
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-accent);
+}
+.glc-stat-label {
+  font-family: var(--glc-font-mono);
+  font-size: 0.62em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- cards (hud) ---------- */
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 1.2em 0 2em;
+}
+.hud-card {
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  padding: 1.1em 1.2em;
+  transition: border-color 0.18s var(--glc-ease, ease), transform 0.18s var(--glc-ease, ease);
+}
+.hud-card:hover { border-color: var(--text-accent); transform: translateY(-2px); }
+
+/* list inside a [!hud] callout becomes a card grid */
+.callout[data-callout="hud"] .callout-content ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 0.8em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.callout[data-callout="hud"] .callout-content li {
+  margin: 0;
+  padding: 0.95em 1.05em;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  line-height: 1.45;
+}
+.callout[data-callout="hud"] .callout-content li:hover { border-color: var(--text-accent); }
+.callout[data-callout="hud"] .callout-content li > a:first-child {
+  display: block;
+  font-family: var(--glc-font-head);
+  font-size: 1.02em;
+  font-weight: 600;
+  border-bottom: none;
+  margin-bottom: 0.2em;
+}
+.callout[data-callout="hud"] .callout-content li strong { color: var(--text-accent); }
+.hud-list { display: grid; gap: 10px; }
+
+/* ---------- terminal ---------- */
+.term,
+.callout[data-callout="term"] .callout-content pre {
+  font-family: var(--glc-font-mono);
+  font-size: 0.78em;
+  line-height: 1.75;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 2px solid var(--text-accent);
+  background: #0a0a09;
+  color: #d8d2c4;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+}
+body.theme-light .term,
+body.theme-light .callout[data-callout="term"] .callout-content pre { background: #1a1712; }
+.term .ok { color: var(--glc-signal); }
+
+/* ---------- quest ---------- */
+.quest,
+.callout[data-callout="quest"] {
+  border-left: 3px solid var(--text-accent);
+  background: rgba(199, 250, 90, 0.05);
+  padding: 0.9em 1.2em;
+  font-family: var(--glc-font-ui);
+}
+.quest-title {
+  font-family: var(--glc-font-mono);
+  font-size: 0.72em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+/* ---------- badge ---------- */
+.badge {
+  display: inline-block;
+  font-family: var(--glc-font-mono);
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--text-accent);
+  color: var(--text-accent);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* ---------- skill matrix ---------- */
+.skill-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--background-modifier-border);
+  border: 1px solid var(--background-modifier-border);
+}
+.skill-matrix > div { background: var(--background-primary); padding: 0.9em 1em; }
+
+/* ---------- plate ---------- */
+.plate,
+.callout[data-callout="plate"] {
+  font-family: var(--glc-font-mono);
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  border: 1px dashed var(--background-modifier-border);
+  background: transparent;
+  padding: 0.9em 1.1em;
+  color: var(--text-muted);
+}
+
+/* ---------- boss ---------- */
+.boss,
+.callout[data-callout="boss"] {
+  --callout-color: 255, 93, 51;
+  border: 1px solid var(--glc-ember-deep);
+  background: rgba(255, 93, 51, 0.07);
+}
+.boss h3,
+.callout[data-callout="boss"] .callout-title { color: var(--glc-ember); }
+
+/* ---------- boot / stat callouts ---------- */
+.callout[data-callout="boot"],
+.callout[data-callout="stat"] {
+  --callout-color: 199, 250, 90;
+  font-family: var(--glc-font-mono);
+  font-size: 0.86em;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- keyboard ---------- */
+kbd {
+  font-family: var(--glc-font-mono);
+  font-size: 0.72em;
+  padding: 1px 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+/* ---------- note skin ---------- */
+.glc-note {
+  border: 1px solid var(--background-modifier-border);
+  padding: 1.4em 1.6em;
+  background: var(--background-secondary);
+}
+
+/* ---------- small screens ---------- */
+body.is-mobile .glc-hero { padding: 1.6em 1.2em; }
+body.is-mobile .glc-hero h1 { font-size: 2.2em; }
+body.is-mobile .glc-stat-row { grid-template-columns: repeat(2, 1fr); }
