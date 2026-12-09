@@ -4,18 +4,18 @@ A "Gaming OS" theme for Obsidian. The look comes from the portfolio site
 https://geolowcoal.freebuff.site/ - void black, graphite panels, signal green
 accents and mono type.
 
-## What is in this repo
+Supports dark and light mode.
+
+## Files
 
 | Path | What it is |
 | --- | --- |
-| `theme/GLC-OS Night Shift/theme.css` | The Obsidian theme |
-| `theme/GLC-OS Night Shift/manifest.json` | Theme name and version |
-| `snippets/glc-components.css` | Cards, hero, stats, terminal, quests, badges, callouts |
-| `snippets/glc-chrome.css` | Reading width, folder colours, status bar marks |
-| `snippets/glc-crt.css` | Scanline overlay |
-| `snippets/glc-issue-mode.css` | Cream "print issue" skin |
+| `theme.css` | The theme |
+| `manifest.json` | Theme name and version |
+| `snippets/` | Four optional CSS snippets |
 | `welcome/00 GLC WELCOME.md` | Welcome dashboard note |
-| `appearance.example.json` | Example Obsidian appearance config |
+| `INSTALL.md` | How to install |
+| `SUBMIT.md` | How to put the theme in the Obsidian store |
 
 ## Palette
 
@@ -27,26 +27,28 @@ accents and mono type.
 | silver | `#c4c4c4` | Secondary text |
 | signal | `#c7fa5a` | Accent, links |
 | volt | `#89dc11` | Accent hover |
-| paper | `#efe7d6` | Light mode, text on dark |
+| paper | `#efe7d6` | Light mode |
 | ink | `#14110d` | Text on paper |
-| ember | `#ff5d33` | Alerts, boss callouts |
+| ember | `#ff5d33` | Alerts |
 
 ## Type
 
 - Bricolage Grotesque - titles
 - Chakra Petch - headings, UI
-- Sora - body and interface
-- JetBrains Mono - code, labels, terminals
+- Sora - body
+- JetBrains Mono - code, labels
 - Instrument Serif - italic accents
 
-All fonts load from Google Fonts. They need an internet connection the first time.
+Fonts load from Google Fonts and need a connection the first time.
 
 ## Install
 
 See [INSTALL.md](INSTALL.md).
 
-## Notes
+## Store listing
 
-The theme is a rebuild of the first GLC-OS vault build. It needs Obsidian 1.5 or
-newer. The snippets are independent: you can turn each one on or off in
-Settings - Appearance - CSS snippets.
+See [SUBMIT.md](SUBMIT.md). The theme is not listed yet.
+
+## License
+
+MIT.

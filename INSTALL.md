@@ -2,16 +2,16 @@
 
 ## 1. Copy the files
 
-Put the theme folder in your vault:
+This repo keeps the theme files in the root. Put them in your vault:
 
 ```
-<your vault>/.obsidian/themes/GLC-OS Night Shift/
+<your vault>/.obsidian/themes/GLC-OS Night Shift/theme.css
+<your vault>/.obsidian/themes/GLC-OS Night Shift/manifest.json
 ```
 
-It must hold both `theme.css` and `manifest.json`. The folder name and the
-`name` in `manifest.json` must stay `GLC-OS Night Shift`.
+The folder name and the `name` in `manifest.json` must stay `GLC-OS Night Shift`.
 
-Put the four snippet files in:
+Put the four snippet files from `snippets/` in:
 
 ```
 <your vault>/.obsidian/snippets/
@@ -28,7 +28,7 @@ puts it first in the file list.
 4. In Settings - Appearance - CSS snippets, turn on all four:
    `glc-components`, `glc-chrome`, `glc-crt`, `glc-issue-mode`.
 
-If you use the font settings in the theme, set them in Settings - Appearance:
+Fonts, if you want them set in the app:
 
 | Setting | Font |
 | --- | --- |
