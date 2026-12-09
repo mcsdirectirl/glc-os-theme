@@ -1,0 +1,38 @@
+/* ============================================================
+   GLC-OS CRT
+   Light scanlines over the whole window
+   ============================================================ */
+
+body.is-focused::after,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+}
+
+/* light mode: keep it soft */
+body.theme-light::after { opacity: 0.3; }
+
+/* no lines in print */
+@media print {
+  body::after { display: none; }
+}
+
+/* no lines when motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+  body::after { opacity: 0.25; }
+}
+
+/* mobile: thinner layer */
+body.is-mobile::after { opacity: 0.35; }

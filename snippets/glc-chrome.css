@@ -1,0 +1,71 @@
+/* ============================================================
+   GLC-OS CHROME
+   Reading width, page classes, folder colours, status marks
+   ============================================================ */
+
+/* reading measure */
+.markdown-preview-view.markdown-rendered,
+.markdown-rendered,
+.markdown-source-view .cm-content {
+  --file-line-width: 44rem;
+}
+
+/* wide pages */
+body.glc-wide .markdown-rendered,
+body.glc-wide .cm-content { --file-line-width: 62rem; max-width: 62rem; }
+
+/* home page */
+body.glc-home .markdown-rendered,
+body.glc-home .cm-content { --file-line-width: 62rem; max-width: 62rem; }
+body.glc-home .inline-title { display: none; }
+body.glc-home .markdown-preview-sizer { padding-bottom: 6em; }
+
+/* hide the note title line on canvas-free home */
+.glc-home .view-header-title-container { opacity: 0.5; }
+
+/* ---------- folder colours ---------- */
+.nav-folder-title[data-path="ENSTI"] { color: var(--text-accent); }
+.nav-folder-title[data-path="My prompts"] { color: var(--glc-ember, #ff5d33); }
+.nav-folder-title[data-path="ISCoalOS"] { color: #8fd3ff; }
+.nav-folder-title[data-path="templates"] { color: #c9a6ff; }
+.nav-folder-title[data-path="كتبي"] { color: #ffd166; }
+.nav-folder-title[data-path^="السيرة"] { color: #ff9ecb; }
+
+/* ---------- status bar marks ---------- */
+.status-bar::before {
+  content: "GLC-OS";
+  font-family: var(--glc-font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  padding: 0 10px;
+  color: var(--text-accent);
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+/* ---------- ribbon mark ---------- */
+.workspace-ribbon.mod-left::after {
+  content: "◆";
+  display: block;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 9px;
+  color: var(--text-accent);
+  opacity: 0.6;
+}
+
+/* ---------- active line ---------- */
+.cm-active.cm-line { background: rgba(199, 250, 90, 0.035); }
+
+/* ---------- reading progress feel ---------- */
+.markdown-preview-view::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--text-accent), transparent);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 40;
+}
